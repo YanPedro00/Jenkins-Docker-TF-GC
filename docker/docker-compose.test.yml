@@ -1,0 +1,19 @@
+# Etapa 2 do pipeline: TESTE
+# Outro container, isolado do container de build, que instala o wheel gerado
+# na etapa anterior (dist/*.whl) e executa os casos de teste (pytest).
+services:
+  test:
+    image: python:3.12-slim
+    container_name: tempconverter-test
+    working_dir: /app
+    volumes:
+      - ..:/app
+      - pip-cache:/root/.cache/pip
+    command: >
+      sh -c "
+      pip install --quiet pytest dist/*.whl &&
+      pytest -v tests
+      "
+
+volumes:
+  pip-cache:
